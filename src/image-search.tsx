@@ -16,10 +16,10 @@ import { searchDesktop, SearchResult, FileType, TYPE_ICONS } from "./lib/core";
 const TYPE_TINT: Record<FileType, Color> = {
   image: Color.Magenta,
   audio: Color.Yellow,
-  pdf:   Color.Orange,
-  text:  Color.Blue,
+  pdf: Color.Orange,
+  text: Color.Blue,
   video: Color.Purple,
-  code:  Color.Green,
+  code: Color.Green,
 };
 
 function formatSize(bytes: number): string {
@@ -33,13 +33,25 @@ function ResultItem({ result }: { result: SearchResult }) {
     <List.Item
       icon={TYPE_ICONS[result.fileType] ?? Icon.Folder}
       title={result.fileName}
-      subtitle={result.filePath.replace(/\\/g, "/").split("/").slice(0, -1).join("/")}
+      subtitle={result.filePath
+        .replace(/\\/g, "/")
+        .split("/")
+        .slice(0, -1)
+        .join("/")}
       accessories={[
-        { value: { text: result.fileType, color: TYPE_TINT[result.fileType] }, tooltip: "Type" },
+        {
+          value: { text: result.fileType, color: TYPE_TINT[result.fileType] },
+          tooltip: "Type",
+        },
         {
           value: {
             text: `${result.score}%`,
-            color: result.score >= 75 ? Color.Green : result.score >= 50 ? Color.Yellow : Color.SecondaryText,
+            color:
+              result.score >= 75
+                ? Color.Green
+                : result.score >= 50
+                  ? Color.Yellow
+                  : Color.SecondaryText,
           },
           tooltip: "Relevance",
         },
@@ -47,7 +59,11 @@ function ResultItem({ result }: { result: SearchResult }) {
       ]}
       actions={
         <ActionPanel>
-          <Action.Open title="Open File" target={result.filePath} icon={Icon.Document} />
+          <Action.Open
+            title="Open File"
+            target={result.filePath}
+            icon={Icon.Document}
+          />
           <Action.ShowInFinder path={result.filePath} />
           <Action.CopyToClipboard title="Copy Path" content={result.filePath} />
         </ActionPanel>
@@ -58,9 +74,11 @@ function ResultItem({ result }: { result: SearchResult }) {
 
 // ── Image path picker form ────────────────────────────────────────────────────
 
-function ImagePickerForm({ onSubmit }: { onSubmit: (imagePath: string) => void }) {
-  const [imagePath, setImagePath] = useState("");
-
+function ImagePickerForm({
+  onSubmit,
+}: {
+  onSubmit: (imagePath: string) => void;
+}) {
   return (
     <Form
       actions={
@@ -100,9 +118,13 @@ export default function ImageSearchCommand() {
     {
       keepPreviousData: true,
       onError: (err) => {
-        showToast({ style: Toast.Style.Failure, title: "Image search failed", message: err.message });
+        showToast({
+          style: Toast.Style.Failure,
+          title: "Image search failed",
+          message: err.message,
+        });
       },
-    }
+    },
   );
 
   if (!queryImagePath) {
@@ -118,17 +140,31 @@ export default function ImageSearchCommand() {
       searchBarPlaceholder="Filter results…"
       actions={
         <ActionPanel>
-          <Action title="Change Query Image" icon={Icon.Image} onAction={() => setQueryImagePath(null)} />
-          <Action title="Back to Text Search" icon={Icon.ArrowLeft} onAction={pop} />
+          <Action
+            title="Change Query Image"
+            icon={Icon.Image}
+            onAction={() => setQueryImagePath(null)}
+          />
+          <Action
+            title="Back to Text Search"
+            icon={Icon.ArrowLeft}
+            onAction={pop}
+          />
         </ActionPanel>
       }
     >
       {!isLoading && (!results || results.length === 0) && (
-        <List.EmptyView icon={Icon.Image} title="No similar files found" description="Try a different image." />
+        <List.EmptyView
+          icon={Icon.Image}
+          title="No similar files found"
+          description="Try a different image."
+        />
       )}
 
       {results && results.length > 0 && (
-        <List.Section title={`${results.length} visually similar files to "${imageName}"`}>
+        <List.Section
+          title={`${results.length} visually similar files to "${imageName}"`}
+        >
           {results.map((r) => (
             <ResultItem key={r.filePath} result={r} />
           ))}

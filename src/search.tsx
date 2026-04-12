@@ -9,7 +9,7 @@ import {
   openExtensionPreferences,
   useNavigation,
 } from "@raycast/api";
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useCachedPromise } from "@raycast/utils";
 import {
   searchDesktop,
@@ -25,10 +25,10 @@ import ImageSearchCommand from "./image-search";
 const TYPE_COLORS: Record<FileType, Color> = {
   image: Color.Magenta,
   audio: Color.Yellow,
-  pdf:   Color.Orange,
-  text:  Color.Blue,
+  pdf: Color.Orange,
+  text: Color.Blue,
   video: Color.Purple,
-  code:  Color.Green,
+  code: Color.Green,
 };
 
 function typeTag(fileType: FileType) {
@@ -39,7 +39,12 @@ function typeTag(fileType: FileType) {
 }
 
 function scoreAccessory(score: number) {
-  const color = score >= 75 ? Color.Green : score >= 50 ? Color.Yellow : Color.SecondaryText;
+  const color =
+    score >= 75
+      ? Color.Green
+      : score >= 50
+        ? Color.Yellow
+        : Color.SecondaryText;
   return { tag: { value: `${score}%`, color }, tooltip: "Relevance" };
 }
 
@@ -62,9 +67,11 @@ function useDebouncedValue<T>(value: T, delayMs: number): T {
 
 // ── Search Result Item ────────────────────────────────────────────────────────
 
-function ResultItem({ result, index }: { result: SearchResult; index: number }) {
+function ResultItem({ result }: { result: SearchResult }) {
   const icon = TYPE_ICONS[result.fileType] ?? Icon.Folder;
-  const modifiedDate = result.modified ? new Date(result.modified).toLocaleDateString() : "";
+  const modifiedDate = result.modified
+    ? new Date(result.modified).toLocaleDateString()
+    : "";
 
   const detail = `
 ### ${result.fileName}
@@ -82,18 +89,29 @@ function ResultItem({ result, index }: { result: SearchResult; index: number }) 
     <List.Item
       icon={{ value: icon, tooltip: result.fileType }}
       title={result.fileName}
-      subtitle={result.filePath.replace(/\\/g, "/").split("/").slice(-3, -1).join("/")}
+      subtitle={result.filePath
+        .replace(/\\/g, "/")
+        .split("/")
+        .slice(-3, -1)
+        .join("/")}
       accessories={[
         typeTag(result.fileType),
         scoreAccessory(result.score),
         { text: formatSize(result.sizeBytes) },
-        { date: result.modified ? new Date(result.modified) : undefined, tooltip: "Last modified" },
+        {
+          date: result.modified ? new Date(result.modified) : undefined,
+          tooltip: "Last modified",
+        },
       ]}
       detail={<List.Item.Detail markdown={detail} />}
       actions={
         <ActionPanel>
           <ActionPanel.Section title="Open">
-            <Action.Open title="Open File" target={result.filePath} icon={Icon.Document} />
+            <Action.Open
+              title="Open File"
+              target={result.filePath}
+              icon={Icon.Document}
+            />
             <Action.ShowInFinder path={result.filePath} />
             <Action.OpenWith path={result.filePath} />
           </ActionPanel.Section>
@@ -129,7 +147,7 @@ export default function SearchCommand() {
   });
 
   const { data: results, isLoading } = useCachedPromise(
-    async (q: string, filter: string) => { 
+    async (q: string, filter: string) => {
       if (!q.trim()) return [];
       return await searchDesktop(q.trim(), undefined, 30, filter);
     },
@@ -143,17 +161,14 @@ export default function SearchCommand() {
           message: err.message,
         });
       },
-    }
+    },
   );
 
   const handleSearchTextChange = useCallback((text: string) => {
     setQuery(text);
   }, []);
 
-  const filtered =
-    activeFilter === "all"
-      ? results ?? []
-      : (results ?? []).filter((r) => r.fileType === activeFilter);
+  const filtered = results ?? [];
 
   const hasResults = filtered.length > 0;
   const notIndexed = (indexedCount ?? 0) === 0;
@@ -178,12 +193,12 @@ export default function SearchCommand() {
           onChange={setActiveFilter}
         >
           <List.Dropdown.Item title="All Types" value="all" icon={Icon.List} />
-          <List.Dropdown.Item title="Images"    value="image" icon={Icon.Image} />
-          <List.Dropdown.Item title="Audio"     value="audio" icon={Icon.Music} />
-          <List.Dropdown.Item title="PDFs"      value="pdf"   icon={Icon.Document} />
-          <List.Dropdown.Item title="Text"      value="text"  icon={Icon.Text} />
-          <List.Dropdown.Item title="Videos"    value="video" icon={Icon.Video} />
-          <List.Dropdown.Item title="Code"      value="code"  icon={Icon.Code} />
+          <List.Dropdown.Item title="Images" value="image" icon={Icon.Image} />
+          <List.Dropdown.Item title="Audio" value="audio" icon={Icon.Music} />
+          <List.Dropdown.Item title="PDFs" value="pdf" icon={Icon.Document} />
+          <List.Dropdown.Item title="Text" value="text" icon={Icon.Text} />
+          <List.Dropdown.Item title="Videos" value="video" icon={Icon.Video} />
+          <List.Dropdown.Item title="Code" value="code" icon={Icon.Code} />
         </List.Dropdown>
       }
       actions={
@@ -212,7 +227,9 @@ export default function SearchCommand() {
       {!hasQuery && !isLoading && (
         <List.EmptyView
           icon={Icon.MagnifyingGlass}
-          title={notIndexed ? "Index your folder first" : "Start typing to search"}
+          title={
+            notIndexed ? "Index your folder first" : "Start typing to search"
+          }
           description={
             notIndexed
               ? "Run the 'Index Folder' command to build your search index."
@@ -244,8 +261,8 @@ export default function SearchCommand() {
           title={`${filtered.length} result${filtered.length !== 1 ? "s" : ""}`}
           subtitle={debouncedQuery}
         >
-          {filtered.map((r, i) => (
-            <ResultItem key={r.filePath} result={r} index={i} />
+          {filtered.map((r) => (
+            <ResultItem key={r.filePath} result={r} />
           ))}
         </List.Section>
       )}

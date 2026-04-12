@@ -1,80 +1,52 @@
-# Desktop Search â€” Raycast Extension
+# Winder (Raycast Extension)
 
-Semantic search over your Desktop folder using **Google Gemini `gemini-embedding-2-preview`** multimodal embeddings and **ChromaDB**.
+Semantic desktop search powered by Gemini embeddings + ChromaDB.
 
-Search by **text** or **image** across images, PDFs, text/docs, videos, and `.py`/`.cpp` code files.
-
----
+It supports text and image query modes across:
+- Images
+- Audio
+- PDF
+- Text and docs
+- Video
+- Code
 
 ## Setup
 
-### 1. Install dependencies
+1. Install dependencies:
 
 ```bash
-cd raycast-desktop-search
 npm install
 ```
 
-### 2. Add your Gemini API key
+2. Add your Gemini API key in Raycast Extension Preferences:
+- Preference key: `geminiApiKey`
+- You can create one at <https://aistudio.google.com>
 
-Get one free at [aistudio.google.com](https://aistudio.google.com), then open Raycast â†’ Extension Preferences â†’ Desktop Search â†’ paste your key.
-
-### 3. Load in development mode
+3. Start development mode:
 
 ```bash
 npm run dev
 ```
 
-Open Raycast and search for **"Index Desktop"** or **"Search Desktop"**.
+Then run the Raycast commands:
+- `Index`
+- `Search`
 
----
+## How It Works
 
-## Commands
+- `Index` scans the configured folder (default: Desktop), computes embeddings, and stores vectors in ChromaDB.
+- Incremental indexing skips unchanged files.
+- `Search` runs semantic retrieval and returns ranked matches.
+- Image search is available from the Search command (`Cmd+I` action).
 
-### `Search Desktop`
-- Type a query and press **â†µ** to search
-- Use the **type filter dropdown** (top-right) to filter by image / pdf / text / video / code
-- Press **âŒ˜I** to switch to image search
-- Double-click any result to open the file
+## Data Storage
 
-### `Index Desktop`
-- Press **â†µ** to index (incremental â€” only new/changed files are re-embedded)
-- Press **âŒ˜â‡§R** to force re-index everything from scratch
-- Live progress bar shown during indexing
-
----
-
-## Preferences
-
-| Preference | Description |
-|---|---|
-| **Gemini API Key** | Required. From [aistudio.google.com](https://aistudio.google.com) |
-| **Desktop Folder Path** | Optional. Defaults to `~/Desktop` |
-
----
-
-## File Types Supported
-
-| Type  | Extensions |
-|-------|-----------|
-| Image | .jpg .jpeg .png .gif .bmp .webp .tiff |
-| PDF   | .pdf |
-| Text  | .txt .md .rtf .csv .json .xml .html .docx |
-| Video | .mp4 .mov .avi .mkv .webm .wmv |
-| Code  | .py .cpp |
-
----
-
-## Where data is stored
-
-- ChromaDB index: `~/.desktop_search_db/chroma/`
-- Index state (file hashes): `~/.desktop_search_db/index_state.json`
-
----
+- Chroma DB: `~/.desktop_search_db/`
+- Index state: `~/.desktop_search_db/index_state.json`
+- Error log: `~/.desktop_search_db/error_log.txt`
 
 ## Notes
 
-- **Videos** are uploaded to Google's Files API for embedding (needs internet)
-- **PDF text extraction** requires `pdf-parse` (included in dependencies)
-- Embeddings use **cosine similarity** â€” higher % = more relevant
-- The index persists between Raycast restarts
+- Audio/video/image content is embedded via Gemini multimodal endpoints.
+- PDF indexing uses PyMuPDF text extraction when available.
+- Scores are cosine-similarity based and normalized for UI display.

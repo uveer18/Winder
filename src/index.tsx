@@ -10,9 +10,16 @@ import {
   Alert,
   openExtensionPreferences,
 } from "@raycast/api";
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { useCachedPromise } from "@raycast/utils";
-import { indexDesktop, getIndexedCount, getDesktopPath, IndexProgress, IndexSummary, IndexFileMeta, getFileMeta } from "./lib/core";
+import {
+  indexDesktop,
+  getIndexedCount,
+  getDesktopPath,
+  IndexProgress,
+  IndexSummary,
+  getFileMeta,
+} from "./lib/core";
 
 // ── Status badge helper ───────────────────────────────────────────────────────
 
@@ -22,13 +29,14 @@ function statusTag(text: string, color: Color) {
   const missing = Math.max(0, target - text.length);
   const pre = "\u2007".repeat(Math.floor(missing / 2));
   const post = "\u2007".repeat(Math.ceil(missing / 2));
-  
+
   return { tag: { value: `${pre}${text}${post}`, color }, tooltip: text };
 }
 
 function formatBytes(bytes: number) {
   if (bytes === 0) return "0 B";
-  const k = 1024, sizes = ["B", "KB", "MB", "GB", "TB"];
+  const k = 1024,
+    sizes = ["B", "KB", "MB", "GB", "TB"];
   const i = Math.floor(Math.log(bytes) / Math.log(k));
   return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
 }
@@ -38,22 +46,32 @@ function formatBytes(bytes: number) {
 function FileListItem({ filePath, icon }: { filePath: string; icon?: Icon }) {
   const meta = getFileMeta(filePath);
   return (
-    <List.Item 
-      title={meta.name} 
+    <List.Item
+      title={meta.name}
       subtitle={meta.path}
-      icon={icon || Icon.Document} 
+      icon={icon || Icon.Document}
       accessories={[
         { date: new Date(meta.date), tooltip: meta.date },
-        { text: formatBytes(meta.size), tooltip: "File Size" }
+        { text: formatBytes(meta.size), tooltip: "File Size" },
       ]}
     />
   );
 }
 
-function FileListView({ title, files, icon }: { title: string; files: string[]; icon?: Icon }) {
+function FileListView({
+  title,
+  files,
+  icon,
+}: {
+  title: string;
+  files: string[];
+  icon?: Icon;
+}) {
   return (
     <List navigationTitle={title}>
-      {files.length === 0 ? <List.EmptyView title="No files" icon={icon} /> : null}
+      {files.length === 0 ? (
+        <List.EmptyView title="No files" icon={icon} />
+      ) : null}
       {files.map((f, i) => (
         <FileListItem key={i} filePath={f} icon={icon} />
       ))}
@@ -68,16 +86,19 @@ export default function IndexCommand() {
   const [progress, setProgress] = useState<IndexProgress | null>(null);
   const [summary, setSummary] = useState<IndexSummary | null>(null);
 
-  const { data: indexedCount, revalidate } = useCachedPromise(getIndexedCount, [], {
-    keepPreviousData: true,
-  });
+  const { data: indexedCount, revalidate } = useCachedPromise(
+    getIndexedCount,
+    [],
+    {
+      keepPreviousData: true,
+    },
+  );
 
-  const abortRef = useRef(false);
   const folderPath = getDesktopPath();
-  const folderName = folderPath.replace(/\\/g, "/").split("/").pop() || folderPath;
+  const folderName =
+    folderPath.replace(/\\/g, "/").split("/").pop() || folderPath;
 
   async function runIndex(forceReindex = false) {
-    abortRef.current = false;
     setIsIndexing(true);
     setProgress(null);
     setSummary(null);
@@ -98,10 +119,11 @@ export default function IndexCommand() {
       toast.style = Toast.Style.Success;
       toast.title = "Indexing complete";
       toast.message = `${result.indexed} indexed, ${result.skipped} unchanged, ${result.failed} failed`;
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : String(err);
       toast.style = Toast.Style.Failure;
       toast.title = "Indexing failed";
-      toast.message = err.message;
+      toast.message = message;
     } finally {
       setIsIndexing(false);
       revalidate();
@@ -111,8 +133,12 @@ export default function IndexCommand() {
   async function handleForceReindex() {
     const ok = await confirmAlert({
       title: "Re-index Everything?",
-      message: "This will re-embed all files from scratch. It may take a while and will use Gemini API credits.",
-      primaryAction: { title: "Re-index All", style: Alert.ActionStyle.Destructive },
+      message:
+        "This will re-embed all files from scratch. It may take a while and will use Gemini API credits.",
+      primaryAction: {
+        title: "Re-index All",
+        style: Alert.ActionStyle.Destructive,
+      },
     });
     if (ok) runIndex(true);
   }
@@ -191,7 +217,7 @@ export default function IndexCommand() {
           accessories={[
             statusTag(
               indexedCount ? "Ready" : "Empty",
-              indexedCount ? Color.Green : Color.SecondaryText
+              indexedCount ? Color.Green : Color.SecondaryText,
             ),
           ]}
           actions={
@@ -228,14 +254,27 @@ export default function IndexCommand() {
             icon={Icon.CircleProgress}
             title={`${progressPct}%`}
             subtitle={`${progress.currentFile}  ${bar}`}
-            accessories={[
-              { text: `${progress.current}/${progress.total}` },
-            ]}
+            accessories={[{ text: `${progress.current}/${progress.total}` }]}
           />
-          <List.Item icon={Icon.Plus} title={String(progress.indexed)} subtitle="indexed" accessories={[statusTag("New", Color.Green)]} />
-          <List.Item icon={Icon.ArrowRight} title={String(progress.skipped)} subtitle="unchanged" accessories={[statusTag("Skip", Color.SecondaryText)]} />
+          <List.Item
+            icon={Icon.Plus}
+            title={String(progress.indexed)}
+            subtitle="indexed"
+            accessories={[statusTag("New", Color.Green)]}
+          />
+          <List.Item
+            icon={Icon.ArrowRight}
+            title={String(progress.skipped)}
+            subtitle="unchanged"
+            accessories={[statusTag("Skip", Color.SecondaryText)]}
+          />
           {progress.failed > 0 && (
-            <List.Item icon={Icon.Warning} title={String(progress.failed)} subtitle="failed" accessories={[statusTag("Error", Color.Red)]} />
+            <List.Item
+              icon={Icon.Warning}
+              title={String(progress.failed)}
+              subtitle="failed"
+              accessories={[statusTag("Error", Color.Red)]}
+            />
           )}
         </List.Section>
       )}
@@ -243,52 +282,102 @@ export default function IndexCommand() {
       {/* Summary after completion */}
       {summary && !isIndexing && (
         <List.Section title="Last Run">
-          <List.Item 
-            icon={Icon.Plus} 
-            title={String(summary.indexed)} 
-            subtitle="indexed" 
+          <List.Item
+            icon={Icon.Plus}
+            title={String(summary.indexed)}
+            subtitle="indexed"
             accessories={[statusTag("New", Color.Green)]}
             actions={
               <ActionPanel>
-                <Action.Push title="View Indexed Files" icon={Icon.List} target={<FileListView title="Indexed Files" files={summary.indexedFiles} icon={Icon.Plus} />} />
+                <Action.Push
+                  title="View Indexed Files"
+                  icon={Icon.List}
+                  target={
+                    <FileListView
+                      title="Indexed Files"
+                      files={summary.indexedFiles}
+                      icon={Icon.Plus}
+                    />
+                  }
+                />
               </ActionPanel>
             }
           />
-          <List.Item 
-            icon={Icon.ArrowRight} 
-            title={String(summary.skipped)} 
-            subtitle="unchanged" 
+          <List.Item
+            icon={Icon.ArrowRight}
+            title={String(summary.skipped)}
+            subtitle="unchanged"
             accessories={[statusTag("Skip", Color.SecondaryText)]}
             actions={
               <ActionPanel>
-                <Action.Push title="View Skipped Files" icon={Icon.List} target={<FileListView title="Skipped Files" files={summary.skippedFiles} icon={Icon.ArrowRight} />} />
+                <Action.Push
+                  title="View Skipped Files"
+                  icon={Icon.List}
+                  target={
+                    <FileListView
+                      title="Skipped Files"
+                      files={summary.skippedFiles}
+                      icon={Icon.ArrowRight}
+                    />
+                  }
+                />
               </ActionPanel>
             }
           />
           {summary.failed > 0 && (
-            <List.Item 
-              icon={Icon.Warning} 
-              title={String(summary.failed)} 
-              subtitle="failed" 
+            <List.Item
+              icon={Icon.Warning}
+              title={String(summary.failed)}
+              subtitle="failed"
               accessories={[statusTag("Error", Color.Red)]}
               actions={
                 <ActionPanel>
-                  <Action.Push title="View Failed Files" icon={Icon.List} target={<FileListView title="Failed Files" files={summary.failedFiles} icon={Icon.Warning} />} />
+                  <Action.Push
+                    title="View Failed Files"
+                    icon={Icon.List}
+                    target={
+                      <FileListView
+                        title="Failed Files"
+                        files={summary.failedFiles}
+                        icon={Icon.Warning}
+                      />
+                    }
+                  />
                 </ActionPanel>
               }
             />
           )}
-          <List.Item icon={Icon.List} title={String(summary.total)} subtitle="total scanned" />
+          <List.Item
+            icon={Icon.List}
+            title={String(summary.total)}
+            subtitle="total scanned"
+          />
         </List.Section>
       )}
 
       {/* Instructions */}
       {!isIndexing && !progress && (
         <List.Section title="Guide">
-          <List.Item icon={Icon.ArrowClockwise} title="Index" subtitle="Press Enter — only new/changed files are processed" />
-          <List.Item icon={Icon.Clock} title="Incremental" subtitle="Unchanged files are skipped automatically" />
-          <List.Item icon={Icon.Globe} title="Media" subtitle="Videos and audio are uploaded to Google API" />
-          <List.Item icon={Icon.Redo} title="Re-index" subtitle="Ctrl+Shift+R to rebuild from scratch" />
+          <List.Item
+            icon={Icon.ArrowClockwise}
+            title="Index"
+            subtitle="Press Enter — only new/changed files are processed"
+          />
+          <List.Item
+            icon={Icon.Clock}
+            title="Incremental"
+            subtitle="Unchanged files are skipped automatically"
+          />
+          <List.Item
+            icon={Icon.Globe}
+            title="Media"
+            subtitle="Videos and audio are uploaded to Google API"
+          />
+          <List.Item
+            icon={Icon.Redo}
+            title="Re-index"
+            subtitle="Cmd+Shift+R to rebuild from scratch"
+          />
         </List.Section>
       )}
     </List>

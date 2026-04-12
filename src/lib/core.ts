@@ -1,4 +1,4 @@
-import { execFile } from "child_process";
+import { execFile, spawn } from "child_process";
 import { promisify } from "util";
 import * as path from "path";
 import * as fs from "fs";
@@ -29,10 +29,10 @@ export type FileType = "image" | "audio" | "pdf" | "text" | "video" | "code";
 export const TYPE_ICONS: Record<FileType, Icon> = {
   image: Icon.Image,
   audio: Icon.Music,
-  pdf:   Icon.Document,
-  text:  Icon.Text,
+  pdf: Icon.Document,
+  text: Icon.Text,
   video: Icon.Video,
-  code:  Icon.Code,
+  code: Icon.Code,
 };
 
 // ── Constants ─────────────────────────────────────────────────────────────────
@@ -70,8 +70,13 @@ export function getFileMeta(filePath: string): IndexFileMeta {
       size: stats.size,
       date: stats.mtime.toISOString(),
     };
-  } catch (e) {
-    return { path: filePath, name: path.basename(filePath), size: 0, date: new Date().toISOString() };
+  } catch {
+    return {
+      path: filePath,
+      name: path.basename(filePath),
+      size: 0,
+      date: new Date().toISOString(),
+    };
   }
 }
 
@@ -105,7 +110,7 @@ export interface IndexSummary {
 
 export async function indexDesktop(
   onProgress: (p: IndexProgress) => void,
-  forceReindex = false
+  forceReindex = false,
 ): Promise<IndexSummary> {
   const prefs = getPreferenceValues<Preferences>();
   const pythonCmd = getPythonCmd();
@@ -122,7 +127,7 @@ export async function indexDesktop(
   return new Promise((resolve, reject) => {
     console.log(`[Winder] Running: ${pythonCmd} ${args.join(" ")}`);
 
-    const child = require("child_process").spawn(pythonCmd, args, {
+    const child = spawn(pythonCmd, args, {
       env,
       cwd: path.dirname(INDEXER_SCRIPT),
     });
@@ -188,16 +193,31 @@ export async function indexDesktop(
         const skippedFiles: string[] = [];
         const failedFiles: string[] = [];
 
-        for (const match of stdout.matchAll(/^\s*\+\s+(.+)$/gm)) indexedFiles.push(match[1].trim());
-        for (const match of stdout.matchAll(/^\s*=\s+(.+)$/gm)) skippedFiles.push(match[1].trim());
-        for (const match of stdout.matchAll(/^\s*x\s+(.+)$/gm)) failedFiles.push(match[1].trim());
+        for (const match of stdout.matchAll(/^\s*\+\s+(.+)$/gm))
+          indexedFiles.push(match[1].trim());
+        for (const match of stdout.matchAll(/^\s*=\s+(.+)$/gm))
+          skippedFiles.push(match[1].trim());
+        for (const match of stdout.matchAll(/^\s*x\s+(.+)$/gm))
+          failedFiles.push(match[1].trim());
 
-        resolve({ indexed, skipped, failed, total, indexedFiles, skippedFiles, failedFiles });
+        resolve({
+          indexed,
+          skipped,
+          failed,
+          total,
+          indexedFiles,
+          skippedFiles,
+          failedFiles,
+        });
       }
     });
 
     child.on("error", (err: Error) => {
-      reject(new Error(`Failed to start Python: ${err.message}. Make sure Python is installed and on PATH.`));
+      reject(
+        new Error(
+          `Failed to start Python: ${err.message}. Make sure Python is installed and on PATH.`,
+        ),
+      );
     });
   });
 }
@@ -213,8 +233,37 @@ const searchCache = new Map<string, CacheEntry>();
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
 const CACHE_MAX_SIZE = 20;
 
-function getCacheKey(queryText?: string, queryImagePath?: string, topK?: number): string {
-  return `${queryText || ""}|${queryImagePath || ""}|${topK || 15}`;
+function getCacheKey(
+  queryText?: string,
+  queryImagePath?: string,
+  topK?: number,
+): string {
+  const normalizedQuery = queryText?.trim().toLowerCase() ?? "";
+  const normalizedImagePath = queryImagePath?.trim() ?? "";
+  return `${normalizedQuery}|${normalizedImagePath}|${topK || 15}`;
+}
+
+function parseJsonArrayFromStdout(stdout: string): Array<{
+  file_name: string;
+  file_path: string;
+  file_type: string;
+  score: number;
+  modified: string;
+  size_bytes: number;
+}> {
+  const trimmed = stdout.trim();
+  if (!trimmed) return [];
+
+  try {
+    return JSON.parse(trimmed);
+  } catch {
+    const start = trimmed.indexOf("[");
+    const end = trimmed.lastIndexOf("]");
+    if (start === -1 || end === -1 || end <= start) {
+      throw new Error("Indexer returned non-JSON output");
+    }
+    return JSON.parse(trimmed.slice(start, end + 1));
+  }
 }
 
 function pruneCache() {
@@ -235,10 +284,15 @@ export async function searchDesktop(
   queryText?: string,
   queryImagePath?: string,
   topK = 15,
-  fileType = "all"
+  fileType = "all",
 ): Promise<SearchResult[]> {
+  const normalizedQueryText = queryText?.trim();
+  const normalizedQueryImagePath = queryImagePath?.trim();
+
   // Check cache first
-  const cacheKey = getCacheKey(queryText, queryImagePath, topK) + `|${fileType}`;
+  const cacheKey =
+    getCacheKey(normalizedQueryText, normalizedQueryImagePath, topK) +
+    `|${fileType}`;
   pruneCache();
   const cached = searchCache.get(cacheKey);
   if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
@@ -249,14 +303,14 @@ export async function searchDesktop(
   const pythonCmd = getPythonCmd();
 
   const args = [INDEXER_SCRIPT, "search"];
-  if (queryText) {
-    args.push("--text", queryText);
-  } else if (queryImagePath) {
-    args.push("--image", queryImagePath);
+  if (normalizedQueryText) {
+    args.push("--text", normalizedQueryText);
+  } else if (normalizedQueryImagePath) {
+    args.push("--image", normalizedQueryImagePath);
   } else {
     return [];
   }
-  
+
   if (fileType && fileType !== "all") {
     args.push("--type", fileType);
   }
@@ -271,23 +325,13 @@ export async function searchDesktop(
   };
 
   try {
-    const { stdout, stderr } = await execFileAsync(pythonCmd, args, {
+    const { stdout } = await execFileAsync(pythonCmd, args, {
       env,
       cwd: path.dirname(INDEXER_SCRIPT),
       maxBuffer: 10 * 1024 * 1024,
     });
 
-    const trimmed = stdout.trim();
-    if (!trimmed) return [];
-
-    const results: Array<{
-      file_name: string;
-      file_path: string;
-      file_type: string;
-      score: number;
-      modified: string;
-      size_bytes: number;
-    }> = JSON.parse(trimmed);
+    const results = parseJsonArrayFromStdout(stdout);
 
     const mapped = results.map((r) => ({
       fileName: r.file_name,
@@ -302,8 +346,30 @@ export async function searchDesktop(
     searchCache.set(cacheKey, { results: mapped, timestamp: Date.now() });
 
     return mapped;
-  } catch (err: any) {
-    throw new Error(`Search failed: ${err.message}`);
+  } catch (err: unknown) {
+    const stderrDetail =
+      typeof err === "object" &&
+      err !== null &&
+      "stderr" in err &&
+      typeof (err as { stderr?: unknown }).stderr === "string"
+        ? ((err as { stderr: string }).stderr || "").trim()
+        : "";
+    const stdoutDetail =
+      typeof err === "object" &&
+      err !== null &&
+      "stdout" in err &&
+      typeof (err as { stdout?: unknown }).stdout === "string"
+        ? ((err as { stdout: string }).stdout || "").trim()
+        : "";
+    const message =
+      err instanceof Error
+        ? err.message
+        : typeof err === "string"
+          ? err
+          : "Unknown error";
+    const detail = stderrDetail || stdoutDetail;
+    const extra = detail ? ` (${detail.slice(0, 240)})` : "";
+    throw new Error(`Search failed: ${message}${extra}`);
   }
 }
 
