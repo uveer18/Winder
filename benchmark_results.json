@@ -1,0 +1,85 @@
+{
+  "doc_count": 131,
+  "db_size_kb": 234,
+  "runs_per_query": 3,
+  "queries": {
+    "saab": {
+      "keyword_cached": {
+        "avg_ms": 5.22,
+        "min_ms": 4.85,
+        "max_ms": 5.78,
+        "results": 30
+      },
+      "keyword_cold": {
+        "avg_ms": 16.81,
+        "min_ms": 10.87,
+        "max_ms": 28.39,
+        "results": 30
+      },
+      "semantic": {
+        "avg_ms": 1675.56,
+        "min_ms": 1267.98,
+        "max_ms": 2477.51,
+        "results": 30
+      },
+      "hybrid": {
+        "avg_ms": 1063.83,
+        "min_ms": 948.03,
+        "max_ms": 1293.94,
+        "results": 30
+      }
+    },
+    "footer component": {
+      "keyword_cached": {
+        "avg_ms": 3.74,
+        "min_ms": 3.65,
+        "max_ms": 3.82,
+        "results": 5
+      },
+      "keyword_cold": {
+        "avg_ms": 11.71,
+        "min_ms": 9.07,
+        "max_ms": 13.23,
+        "results": 5
+      },
+      "semantic": {
+        "avg_ms": 1172.38,
+        "min_ms": 990.91,
+        "max_ms": 1274.73,
+        "results": 30
+      },
+      "hybrid": {
+        "avg_ms": 1167.3,
+        "min_ms": 919.56,
+        "max_ms": 1299.41,
+        "results": 30
+      }
+    },
+    "readme": {
+      "keyword_cached": {
+        "avg_ms": 0.77,
+        "min_ms": 0.72,
+        "max_ms": 0.84,
+        "results": 2
+      },
+      "keyword_cold": {
+        "avg_ms": 7.84,
+        "min_ms": 6.68,
+        "max_ms": 9.7,
+        "results": 2
+      },
+      "semantic": {
+        "avg_ms": 1266.14,
+        "min_ms": 1249.64,
+        "max_ms": 1279.78,
+        "results": 30
+      },
+      "hybrid": {
+        "avg_ms": 1035.96,
+        "min_ms": 929.48,
+        "max_ms": 1242.68,
+        "results": 30
+      }
+    }
+  }
+}

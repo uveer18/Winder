@@ -5,6 +5,9 @@ import * as fs from "fs";
 import * as os from "os";
 import { getPreferenceValues, environment, Icon } from "@raycast/api";
 
+// Re-export for convenience
+export type ViewMode = "list" | "grid";
+
 const execFileAsync = promisify(execFile);
 
 // ── Types ──────────────────────────────────────────────────────────────────────
@@ -384,3 +387,360 @@ export async function getIndexedCount(): Promise<number> {
   }
   return 0;
 }
+
+// ── Fast Local Keyword Search ────────────────────────────────────────────────
+// Reads index_state.json directly and performs token-based matching in Node.js.
+// This provides instant results while the slower semantic search loads.
+//
+// Optimizations:
+//   - In-memory cache of parsed index state (invalidated by mtime check)
+//   - Prefix + substring token matching with diminishing weights
+//   - Bigram overlap for partial/fuzzy word matching
+//   - Path-segment scoring (parent folder matches)
+//   - Reciprocal Rank Fusion for merging keyword + semantic results
+
+interface IndexStateEntry {
+  id?: string;
+  hash?: string;
+  size?: number;
+  mtime_ns?: number;
+  metadata?: {
+    file_path?: string;
+    file_name?: string;
+    file_type?: string;
+    extension?: string;
+    size_bytes?: number;
+    modified?: string;
+  };
+  search_document?: string;
+}
+
+// ── Index cache ──────────────────────────────────────────────────────────────
+// Avoid re-reading + re-parsing the JSON on every keystroke. We cache in
+// memory and only re-read when the file's mtime changes.
+
+interface IndexCache {
+  mtimeMs: number;
+  state: Record<string, IndexStateEntry>;
+}
+
+let _indexCache: IndexCache | null = null;
+
+function loadIndexStateCached(): Record<string, IndexStateEntry> {
+  try {
+    if (!fs.existsSync(INDEX_STATE_FILE)) return {};
+    const stat = fs.statSync(INDEX_STATE_FILE);
+    if (_indexCache && _indexCache.mtimeMs === stat.mtimeMs) {
+      return _indexCache.state;
+    }
+    const raw = fs.readFileSync(INDEX_STATE_FILE, "utf-8");
+    const state = JSON.parse(raw);
+    if (!state || typeof state !== "object") return {};
+    _indexCache = { mtimeMs: stat.mtimeMs, state };
+    return state;
+  } catch {
+    return {};
+  }
+}
+
+// ── Tokenization ─────────────────────────────────────────────────────────────
+
+function tokenize(text: string): string[] {
+  return text.toLowerCase().match(/[a-z0-9]+/g) || [];
+}
+
+/** Character bigrams for fuzzy/partial matching. */
+function bigrams(text: string): Set<string> {
+  const s = new Set<string>();
+  const lower = text.toLowerCase();
+  for (let i = 0; i < lower.length - 1; i++) {
+    s.add(lower.slice(i, i + 2));
+  }
+  return s;
+}
+
+/** Sørensen–Dice coefficient between two bigram sets (0..1). */
+function bigramSimilarity(a: Set<string>, b: Set<string>): number {
+  if (a.size === 0 || b.size === 0) return 0;
+  let intersection = 0;
+  for (const bg of a) {
+    if (b.has(bg)) intersection++;
+  }
+  return (2 * intersection) / (a.size + b.size);
+}
+
+// ── BM25 with prefix/substring awareness ─────────────────────────────────────
+// Unlike standard BM25, this awards partial credit when a query token is a
+// prefix of a doc token (weight 0.6) or a substring (weight 0.3).
+
+function bm25ScoreDoc(
+  queryTokens: string[],
+  docTokens: string[],
+  avgDocLen: number,
+  totalDocs: number,
+  docFreqs: Map<string, number>,
+): number {
+  if (docTokens.length === 0 || queryTokens.length === 0) return 0;
+
+  const k1 = 1.2;
+  const b = 0.75;
+
+  // Pre-compute token counts
+  const tokenCounts = new Map<string, number>();
+  for (const t of docTokens) {
+    tokenCounts.set(t, (tokenCounts.get(t) || 0) + 1);
+  }
+
+  let score = 0;
+  for (const qt of queryTokens) {
+    // Exact match
+    let freq = tokenCounts.get(qt) || 0;
+    let matchWeight = 1.0;
+
+    // If no exact match, try prefix then substring
+    if (freq === 0) {
+      for (const dt of docTokens) {
+        if (dt.startsWith(qt)) {
+          freq++;
+          matchWeight = 0.6;
+        } else if (dt.includes(qt) && qt.length >= 2) {
+          freq++;
+          matchWeight = 0.3;
+        }
+      }
+    }
+
+    if (freq === 0) continue;
+
+    const df = docFreqs.get(qt) || 1;
+    const idf = Math.log(1 + (totalDocs - df + 0.5) / (df + 0.5));
+    const denom = freq + k1 * (1 - b + (b * docTokens.length) / avgDocLen);
+    score += matchWeight * idf * ((freq * (k1 + 1)) / denom);
+  }
+  return score;
+}
+
+// ── Filename priority ────────────────────────────────────────────────────────
+
+function filenamePriority(queryTokens: string[], fileName: string): number {
+  if (queryTokens.length === 0) return 0;
+
+  const nameLower = fileName.toLowerCase();
+  const stemLower = path.parse(fileName).name.toLowerCase();
+  const normalizedQuery = queryTokens.join(" ");
+  const nameTokens = new Set(tokenize(stemLower));
+
+  // Exact match
+  if (stemLower === normalizedQuery || nameLower === normalizedQuery) return 1.0;
+  // Prefix match
+  if (stemLower.startsWith(normalizedQuery) || nameLower.startsWith(normalizedQuery)) return 0.88;
+  // All query tokens present in filename
+  if (queryTokens.every((t) => nameTokens.has(t) || stemLower.includes(t))) return 0.76;
+  // Contiguous substring
+  if (stemLower.includes(normalizedQuery) || nameLower.includes(normalizedQuery)) return 0.64;
+
+  // Partial token overlap
+  const overlap = queryTokens.filter((t) => nameTokens.has(t) || stemLower.includes(t)).length;
+  return (overlap / queryTokens.length) * 0.50;
+}
+
+// ── Path-segment scoring ─────────────────────────────────────────────────────
+// Awards extra credit when query tokens appear in parent folder names.
+
+function pathSegmentScore(queryTokens: string[], filePath: string): number {
+  if (queryTokens.length === 0) return 0;
+  const segments = filePath
+    .replace(/\\/g, "/")
+    .split("/")
+    .slice(0, -1)            // exclude the filename itself
+    .map((s) => s.toLowerCase());
+  if (segments.length === 0) return 0;
+
+  const segmentText = segments.join(" ");
+  const matched = queryTokens.filter(
+    (t) => segmentText.includes(t),
+  ).length;
+  return (matched / queryTokens.length) * 0.35;
+}
+
+// ── Main keyword search ──────────────────────────────────────────────────────
+
+interface CandidateDoc {
+  filePath: string;
+  fileName: string;
+  fileType: string;
+  extension: string;
+  sizeBytes: number;
+  modified: string;
+  tokens: string[];
+  rawText: string;
+}
+
+export function keywordSearchLocal(
+  queryText: string,
+  topK = 30,
+  fileType = "all",
+): SearchResult[] {
+  const normalizedQuery = queryText.trim().toLowerCase();
+  if (!normalizedQuery) return [];
+
+  const state = loadIndexStateCached();
+  if (Object.keys(state).length === 0) return [];
+
+  const queryTokens = tokenize(normalizedQuery);
+  if (queryTokens.length === 0) return [];
+
+  const queryBigrams = bigrams(normalizedQuery);
+
+  // ── Phase 1: fast candidate filtering ──
+  // A doc is a candidate if any query token appears as a substring in its
+  // text (filename + search_document). This is broader than exact-token
+  // matching and catches prefix/partial hits.
+  const candidates: CandidateDoc[] = [];
+  const entries = Object.entries(state);
+
+  for (const [filePath, entry] of entries) {
+    if (!entry || typeof entry !== "object") continue;
+    const meta = entry.metadata || {};
+    const detectedType = meta.file_type || "text";
+    if (fileType !== "all" && detectedType !== fileType) continue;
+
+    const fileName = meta.file_name || path.basename(filePath);
+    const searchDoc = entry.search_document || fileName;
+    const text = `${fileName} ${searchDoc}`.toLowerCase();
+
+    // Quick gate: at least one query token must appear as substring
+    if (!queryTokens.some((t) => text.includes(t))) {
+      // Fallback: check bigram similarity for near-misses / typos
+      if (bigramSimilarity(queryBigrams, bigrams(fileName)) < 0.25) {
+        continue;
+      }
+    }
+
+    const tokens = tokenize(text);
+    candidates.push({
+      filePath,
+      fileName,
+      fileType: detectedType,
+      extension: meta.extension || path.extname(fileName).toLowerCase(),
+      sizeBytes: meta.size_bytes || entry.size || 0,
+      modified: meta.modified || "",
+      tokens,
+      rawText: text,
+    });
+  }
+
+  if (candidates.length === 0) return [];
+
+  // ── Phase 2: document frequency computation (over candidates only) ──
+  const docFreqs = new Map<string, number>();
+  for (const doc of candidates) {
+    const unique = new Set(doc.tokens);
+    for (const t of unique) {
+      docFreqs.set(t, (docFreqs.get(t) || 0) + 1);
+    }
+    // Also add doc-freq for tokens that query tokens are a prefix of
+    for (const qt of queryTokens) {
+      for (const dt of unique) {
+        if (dt.startsWith(qt) && dt !== qt) {
+          docFreqs.set(qt, (docFreqs.get(qt) || 0) + 1);
+          break; // count at most once per doc
+        }
+      }
+    }
+  }
+
+  const avgDocLen =
+    candidates.reduce((sum, d) => sum + d.tokens.length, 0) /
+    Math.max(candidates.length, 1);
+
+  // ── Phase 3: multi-signal scoring ──
+  const scored = candidates.map((doc) => {
+    const bm25 = bm25ScoreDoc(
+      queryTokens,
+      doc.tokens,
+      avgDocLen,
+      candidates.length,
+      docFreqs,
+    );
+    const fnPriority = filenamePriority(queryTokens, doc.fileName);
+    const pathBoost = pathSegmentScore(queryTokens, doc.filePath);
+    const fuzzy = bigramSimilarity(queryBigrams, bigrams(doc.fileName));
+
+    // Weighted combination
+    const score =
+      bm25 * 0.55 +
+      fnPriority * 0.25 +
+      pathBoost * 0.10 +
+      fuzzy * 0.10;
+
+    return { doc, score };
+  });
+
+  scored.sort((a, b) => b.score - a.score);
+
+  // Normalize scores to 0..100
+  const maxScore = scored[0]?.score || 1;
+
+  return scored.slice(0, topK).map(({ doc, score }) => ({
+    fileName: doc.fileName,
+    filePath: doc.filePath,
+    fileType: doc.fileType as FileType,
+    extension: doc.extension,
+    score: Math.round(Math.min((score / maxScore) * 100, 100)),
+    sizeBytes: doc.sizeBytes,
+    modified: doc.modified,
+  }));
+}
+
+// ── Reciprocal Rank Fusion merge ─────────────────────────────────────────────
+// Instead of simple max-score, RRF combines rankings from keyword and semantic
+// search, giving well-ranked items in *either* list a boost. This is the
+// standard technique used in hybrid search systems (Elasticsearch, Vespa, etc.).
+
+const RRF_K = 60; // smoothing constant (standard value)
+
+export function mergeSearchResults(
+  keywordResults: SearchResult[],
+  semanticResults: SearchResult[],
+): SearchResult[] {
+  // Build rank maps (1-indexed)
+  const kwRank = new Map<string, number>();
+  keywordResults.forEach((r, i) => kwRank.set(r.filePath, i + 1));
+
+  const semRank = new Map<string, number>();
+  semanticResults.forEach((r, i) => semRank.set(r.filePath, i + 1));
+
+  // Collect all unique file paths
+  const allPaths = new Set([...kwRank.keys(), ...semRank.keys()]);
+
+  // Data lookup
+  const dataMap = new Map<string, SearchResult>();
+  for (const r of keywordResults) dataMap.set(r.filePath, r);
+  for (const r of semanticResults) dataMap.set(r.filePath, r); // semantic overwrites
+
+  // Compute RRF score
+  const fused: { filePath: string; rrfScore: number }[] = [];
+  for (const fp of allPaths) {
+    const kr = kwRank.get(fp);
+    const sr = semRank.get(fp);
+    let rrfScore = 0;
+    if (kr !== undefined) rrfScore += 1 / (RRF_K + kr);
+    if (sr !== undefined) rrfScore += 1 / (RRF_K + sr);
+    fused.push({ filePath: fp, rrfScore });
+  }
+
+  fused.sort((a, b) => b.rrfScore - a.rrfScore);
+
+  // Normalize RRF to 0..100 for display
+  const maxRRF = fused[0]?.rrfScore || 1;
+
+  return fused.map(({ filePath, rrfScore }) => {
+    const data = dataMap.get(filePath)!;
+    return {
+      ...data,
+      score: Math.round((rrfScore / maxRRF) * 100),
+    };
+  });
+}
+

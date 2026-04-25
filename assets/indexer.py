@@ -7,6 +7,8 @@ import hashlib
 import json
 import mimetypes
 import os
+import math
+import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -143,6 +145,19 @@ IGNORED_EXTENSIONS = {".pyc", ".pyo", ".o", ".obj", ".dll", ".so", ".dylib", ".e
 
 CONCURRENCY = 5
 UPSERT_BATCH_SIZE = 20
+TEXT_SNIPPET_LIMIT = 8000
+BM25_TOP_MULTIPLIER = 8
+
+FILE_TYPE_INDEX_PRIORITY = {
+    "text": 0,
+    "code": 0,
+    "pdf": 1,
+    "image": 2,
+    "audio": 3,
+    "video": 4,
+}
+
+TOKEN_RE = re.compile(r"[a-z0-9]+")
 
 
 def log_exception(context: str, exc: Exception):
@@ -200,9 +215,13 @@ def get_file_type(path: Path) -> Optional[str]:
     return None
 
 
+def tokenize(text: str) -> list[str]:
+    return TOKEN_RE.findall(text.lower())
+
+
 def read_text_file(path: Path) -> str:
     try:
-        return path.read_text(encoding="utf-8", errors="replace")[:8000]
+        return path.read_text(encoding="utf-8", errors="replace")[:TEXT_SNIPPET_LIMIT]
     except Exception as exc:
         return f"[Error reading {path.name}: {exc}]"
 
@@ -216,10 +235,229 @@ def extract_pdf_text(path: Path) -> str:
         for page in doc:
             text += page.get_text()
         doc.close()
-        return text[:8000]
+        return text[:TEXT_SNIPPET_LIMIT]
     except Exception as exc:
         log_exception(f"PDF extraction failed for {path}", exc)
         return ""
+
+
+def build_search_document(path: Path, file_type: str) -> str:
+    path_terms = " ".join(path.with_suffix("").parts[-4:])
+    base = f"{path.name} {path.stem} {path.suffix.lower()} {path_terms}"
+
+    if file_type in {"text", "code"}:
+        return f"{base}\n{read_text_file(path)}"
+    if file_type == "pdf":
+        pdf_text = extract_pdf_text(path)
+        return f"{base}\n{pdf_text}" if pdf_text else base
+    return base
+
+
+def prioritize_files_for_indexing(
+    items: list[tuple[Path, str, str, int, int, str]],
+) -> list[tuple[Path, str, str, int, int, str]]:
+    return sorted(
+        items,
+        key=lambda item: (
+            FILE_TYPE_INDEX_PRIORITY.get(item[1], 9),
+            item[3],
+            str(item[0]).lower(),
+        ),
+    )
+
+
+def filename_priority(query_text: str, file_name: str) -> float:
+    query_tokens = tokenize(query_text)
+    if not query_tokens:
+        return 0.0
+
+    name_lower = file_name.lower()
+    stem_lower = Path(file_name).stem.lower()
+    normalized_query = " ".join(query_tokens)
+    name_tokens = set(tokenize(stem_lower))
+
+    if stem_lower == normalized_query or name_lower == query_text.strip().lower():
+        return 1.0
+    if stem_lower.startswith(normalized_query) or name_lower.startswith(normalized_query):
+        return 0.86
+    if all(token in name_tokens or token in stem_lower for token in query_tokens):
+        return 0.74
+    if normalized_query in stem_lower or normalized_query in name_lower:
+        return 0.62
+    overlap = sum(1 for token in query_tokens if token in name_tokens or token in stem_lower)
+    return overlap / len(query_tokens) * 0.48
+
+
+def bm25_scores(query_text: str, docs: list[dict[str, Any]]) -> dict[str, float]:
+    query_tokens = tokenize(query_text)
+    if not query_tokens or not docs:
+        return {}
+
+    tokenized_docs: list[list[str]] = []
+    doc_freq: dict[str, int] = {}
+    for doc in docs:
+        text = f"{doc.get('file_name', '')} {doc.get('search_document', '')}"
+        tokens = tokenize(text)
+        tokenized_docs.append(tokens)
+        for token in set(tokens):
+            doc_freq[token] = doc_freq.get(token, 0) + 1
+
+    total_docs = len(docs)
+    avg_len = sum(len(tokens) for tokens in tokenized_docs) / max(total_docs, 1)
+    avg_len = max(avg_len, 1.0)
+    k1 = 1.2
+    b = 0.75
+    scores: dict[str, float] = {}
+
+    for doc, tokens in zip(docs, tokenized_docs):
+        if not tokens:
+            continue
+        token_counts: dict[str, int] = {}
+        for token in tokens:
+            token_counts[token] = token_counts.get(token, 0) + 1
+
+        score = 0.0
+        doc_len = len(tokens)
+        for token in query_tokens:
+            freq = token_counts.get(token, 0)
+            if freq == 0:
+                continue
+            df = doc_freq.get(token, 0)
+            idf = math.log(1 + (total_docs - df + 0.5) / (df + 0.5))
+            denom = freq + k1 * (1 - b + b * doc_len / avg_len)
+            score += idf * (freq * (k1 + 1)) / denom
+
+        path = doc.get("file_path")
+        if path and score > 0:
+            scores[path] = score
+
+    return scores
+
+
+def _normalize_scores(scores: dict[str, float]) -> dict[str, float]:
+    if not scores:
+        return {}
+    max_score = max(scores.values())
+    if max_score <= 0:
+        return {key: 0.0 for key in scores}
+    return {key: value / max_score for key, value in scores.items()}
+
+
+def rank_hybrid_results(
+    query_text: str,
+    docs: list[dict[str, Any]],
+    top_k: int = 15,
+) -> list[dict[str, Any]]:
+    if not docs:
+        return []
+
+    bm25_normalized = _normalize_scores(bm25_scores(query_text, docs))
+    ranked: list[dict[str, Any]] = []
+
+    for doc in docs:
+        path = doc.get("file_path")
+        if not path:
+            continue
+
+        semantic_score = max(
+            0.0,
+            min(1.0, float(doc.get("semantic_score", 0.0) or 0.0)),
+        )
+        lexical_score = bm25_normalized.get(path, 0.0)
+        priority_score = filename_priority(query_text, doc.get("file_name", Path(path).name))
+
+        if query_text:
+            score = semantic_score * 0.5 + lexical_score * 0.4 + priority_score * 0.1
+        else:
+            score = semantic_score
+
+        if score <= 0:
+            continue
+
+        result = dict(doc)
+        result["score"] = round(min(score, 1.0), 4)
+        ranked.append(result)
+
+    ranked.sort(
+        key=lambda hit: (
+            hit["score"],
+            filename_priority(query_text, hit.get("file_name", "")),
+            hit.get("semantic_score", 0.0),
+            hit.get("modified", ""),
+        ),
+        reverse=True,
+    )
+    return ranked[:top_k]
+
+
+def docs_from_index_state(file_type: str = "all") -> list[dict[str, Any]]:
+    state = load_index_state()
+    docs: list[dict[str, Any]] = []
+
+    for path_str, entry in state.items():
+        path_obj = Path(path_str)
+        if not path_obj.exists():
+            continue
+
+        entry = entry if isinstance(entry, dict) else {}
+        metadata = entry.get("metadata")
+        metadata = metadata if isinstance(metadata, dict) else {}
+        detected_type = metadata.get("file_type") or get_file_type(path_obj) or "text"
+        if file_type != "all" and detected_type != file_type:
+            continue
+
+        try:
+            stats = path_obj.stat()
+            modified = metadata.get("modified") or datetime.fromtimestamp(stats.st_mtime).isoformat()
+            size_bytes = metadata.get("size_bytes", stats.st_size)
+        except Exception:
+            modified = metadata.get("modified", "")
+            size_bytes = metadata.get("size_bytes", 0)
+
+        docs.append(
+            {
+                "file_name": metadata.get("file_name", path_obj.name),
+                "file_path": path_str,
+                "file_type": detected_type,
+                "modified": modified,
+                "size_bytes": size_bytes,
+                "search_document": entry.get("search_document") or metadata.get("file_name", path_obj.name),
+            }
+        )
+
+    return docs
+
+
+def filter_lexical_candidates(query_text: str, docs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    query_tokens = set(tokenize(query_text))
+    if not query_tokens:
+        return []
+
+    filtered = []
+    for doc in docs:
+        text = f"{doc.get('file_name', '')} {doc.get('search_document', '')}".lower()
+        if any(token in text for token in query_tokens):
+            filtered.append(doc)
+    return filtered
+
+
+def merge_search_candidates(*candidate_groups: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    merged: dict[str, dict[str, Any]] = {}
+    for group in candidate_groups:
+        for candidate in group:
+            path = candidate.get("file_path")
+            if not path:
+                continue
+            existing = merged.get(path, {})
+            merged[path] = {
+                **existing,
+                **candidate,
+                "semantic_score": max(
+                    float(existing.get("semantic_score", 0.0) or 0.0),
+                    float(candidate.get("semantic_score", 0.0) or 0.0),
+                ),
+            }
+    return list(merged.values())
 
 
 def get_or_create_collection(chroma_client):
@@ -263,18 +501,24 @@ def remove_stale_docs(collection, index_state: dict[str, Any], current_paths: se
     return len(stale_paths)
 
 
-def get_embedding(client: genai.Client, path: Path, file_type: str, retries: int = 3) -> Optional[list[float]]:
+def get_embedding(
+    client: genai.Client,
+    path: Path,
+    file_type: str,
+    document_text: Optional[str] = None,
+    retries: int = 3,
+) -> Optional[list[float]]:
     for attempt in range(retries):
         try:
             if file_type in {"text", "code"}:
-                content = read_text_file(path)
+                content = document_text or read_text_file(path)
                 response = client.models.embed_content(
                     model=GEMINI_MODEL,
                     contents=content,
                     config=genai_types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT", output_dimensionality=768),
                 )
             elif file_type == "pdf":
-                text = extract_pdf_text(path)
+                text = document_text or extract_pdf_text(path)
                 if text:
                     response = client.models.embed_content(
                         model=GEMINI_MODEL,
@@ -422,6 +666,8 @@ def index_desktop(target_path: str, force_reindex: bool = False):
                 "hash": current_hash,
                 "size": stats.st_size,
                 "mtime_ns": stats.st_mtime_ns,
+                "metadata": prev.get("metadata", {}),
+                "search_document": prev.get("search_document", path.name),
             }
             continue
 
@@ -436,6 +682,8 @@ def index_desktop(target_path: str, force_reindex: bool = False):
             )
         )
 
+    to_process = prioritize_files_for_indexing(to_process)
+
     print(f"To embed: {len(to_process)}")
     print(f"Skipped: {skipped} (unchanged)")
     sys.stdout.flush()
@@ -448,7 +696,8 @@ def index_desktop(target_path: str, force_reindex: bool = False):
         path, file_type, current_hash, size_bytes, mtime_ns, modified = item
         print(f"  Indexing [{file_type}] {path.name}", flush=True)
 
-        embedding = get_embedding(gemini_client, path, file_type)
+        search_document = build_search_document(path, file_type)
+        embedding = get_embedding(gemini_client, path, file_type, search_document)
         if embedding is None:
             return {"ok": False, "path": str(path)}
 
@@ -472,7 +721,7 @@ def index_desktop(target_path: str, force_reindex: bool = False):
             "mtime_ns": mtime_ns,
             "embedding": embedding,
             "metadata": metadata,
-            "document": path.name,
+            "document": search_document,
         }
 
     def flush_pending():
@@ -493,6 +742,8 @@ def index_desktop(target_path: str, force_reindex: bool = False):
                     "hash": item["hash"],
                     "size": item["size"],
                     "mtime_ns": item["mtime_ns"],
+                    "metadata": item["metadata"],
+                    "search_document": item["document"],
                 }
                 indexed += 1
                 indexed_files.append(item["file_path"])
@@ -605,21 +856,21 @@ def search(query_text: str = None, query_image_path: str = None, top_k: int = 15
             query_embeddings=[query_embedding],
             n_results=n_results,
             where=where_clause,
-            include=["metadatas", "distances"],
+            include=["metadatas", "distances", "documents"],
         )
     except Exception as exc:
         eprint(f"Search query failed: {exc}")
         return []
 
-    q_lower = query_text.strip().lower() if query_text else ""
-    final_hits: dict[str, dict[str, Any]] = {}
-
     metadatas = results.get("metadatas") or []
     distances = results.get("distances") or []
+    documents = results.get("documents") or []
     metadata_rows = metadatas[0] if metadatas else []
     distance_rows = distances[0] if distances else []
+    document_rows = documents[0] if documents else []
 
-    for meta, dist in zip(metadata_rows, distance_rows):
+    semantic_candidates: list[dict[str, Any]] = []
+    for index, (meta, dist) in enumerate(zip(metadata_rows, distance_rows)):
         if not meta:
             continue
         path = meta.get("file_path")
@@ -631,71 +882,29 @@ def search(query_text: str = None, query_image_path: str = None, top_k: int = 15
         file_name = meta.get("file_name", Path(path).name)
         current_type = meta.get("file_type", "text")
         semantic_score = max(0.0, min(1.0, 1.0 - float(dist)))
-        score = semantic_score
-
-        if q_lower:
-            file_name_lower = file_name.lower()
-            if file_name_lower == q_lower:
-                score += 0.35
-            elif file_name_lower.startswith(q_lower):
-                score += 0.25
-            elif q_lower in file_name_lower:
-                score += 0.15
-
-        if current_type in {"image", "video"}:
-            score += 0.06
-
-        score = min(score, 1.0)
-        existing = final_hits.get(path)
-        if existing and existing["score"] >= score:
-            continue
-
-        final_hits[path] = {
+        semantic_candidates.append(
+            {
             "file_name": file_name,
             "file_path": path,
             "file_type": current_type,
-            "score": round(score, 4),
+            "semantic_score": semantic_score,
             "modified": meta.get("modified", ""),
             "size_bytes": meta.get("size_bytes", 0),
-        }
-
-    # Fast path may still miss exact filename matches in edge cases; fallback only when needed.
-    if not final_hits and q_lower:
-        state = load_index_state()
-        for path_str in state.keys():
-            path_obj = Path(path_str)
-            if not path_obj.exists():
-                continue
-            file_name_lower = path_obj.name.lower()
-            if q_lower not in file_name_lower:
-                continue
-
-            detected_type = get_file_type(path_obj) or "text"
-            if file_type != "all" and detected_type != file_type:
-                continue
-
-            base_score = 0.92 if file_name_lower.startswith(q_lower) else 0.82
-            try:
-                stats = path_obj.stat()
-                modified = datetime.fromtimestamp(stats.st_mtime).isoformat()
-                size_bytes = stats.st_size
-            except Exception:
-                modified = ""
-                size_bytes = 0
-
-            final_hits[path_str] = {
-                "file_name": path_obj.name,
-                "file_path": path_str,
-                "file_type": detected_type,
-                "score": round(base_score, 4),
-                "modified": modified,
-                "size_bytes": size_bytes,
+            "search_document": document_rows[index] if index < len(document_rows) else file_name,
             }
-            if len(final_hits) >= top_k:
-                break
+        )
 
-    sorted_hits = sorted(final_hits.values(), key=lambda hit: hit["score"], reverse=True)
-    return sorted_hits[:top_k]
+    if query_text:
+        lexical_docs = filter_lexical_candidates(query_text, docs_from_index_state(file_type))
+        bm25_candidates = rank_hybrid_results(
+            query_text,
+            lexical_docs,
+            top_k=max(top_k * BM25_TOP_MULTIPLIER, 40),
+        )
+        merged_candidates = merge_search_candidates(semantic_candidates, bm25_candidates)
+        return rank_hybrid_results(query_text, merged_candidates, top_k=top_k)
+
+    return rank_hybrid_results("", semantic_candidates, top_k=top_k)
 
 
 if __name__ == "__main__":

@@ -45,8 +45,31 @@ Then run the Raycast commands:
 - Index state: `~/.desktop_search_db/index_state.json`
 - Error log: `~/.desktop_search_db/error_log.txt`
 
+## Performance
+
+Winder uses a two-phase hybrid search approach to deliver instant feedback while computing deep semantic matches in the background.
+
+1. **Phase 1: Instant Local Keyword Search**
+   * Uses an in-memory cache of the index state (`index_state.json`).
+   * Performs BM25 lexical scoring, filename priority matching, path-segment scoring, and bigram fuzzy matching entirely in Node.js.
+   * **Latency:** ~1-5ms (appears instantly on every keystroke).
+
+2. **Phase 2: Semantic Search & Fusion**
+   * Computes Gemini embeddings for the query and queries ChromaDB.
+   * Merges results with the keyword candidates using Reciprocal Rank Fusion (RRF).
+   * Semantic search is debounced to avoid hammering the Python process or API.
+
+### Benchmark Results (131 indexed files)
+
+| Search Mode | Avg Latency | Description |
+| :--- | :--- | :--- |
+| **Keyword (Cached)** | **~3.2 ms** | In-memory token/bigram search |
+| **Keyword (Cold)** | ~12.1 ms | Read + parse JSON, then token search |
+| **Semantic** | ~1370 ms | Gemini API call + ChromaDB retrieval |
+| **Hybrid (Merged)** | ~1089 ms | Full pipeline with RRF merge |
+
 ## Notes
 
 - Audio/video/image content is embedded via Gemini multimodal endpoints.
 - PDF indexing uses PyMuPDF text extraction when available.
-- Scores are cosine-similarity based and normalized for UI display.
+- UI results are filtered to show only confident matches (score >= 50%) and color-coded: **Green (≥85%)**, **Yellow (60-84%)**, **Gray (50-59%)**.

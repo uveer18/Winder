@@ -33,6 +33,15 @@ function statusTag(text: string, color: Color) {
   return { tag: { value: `${pre}${text}${post}`, color }, tooltip: text };
 }
 
+function truncateFileName(name: string, maxLen = 35): string {
+  if (name.length <= maxLen) return name;
+  const ext = name.includes(".") ? name.slice(name.lastIndexOf(".")) : "";
+  const stem = name.slice(0, name.length - ext.length);
+  const keep = maxLen - ext.length - 1; // 1 for ellipsis
+  if (keep <= 3) return name.slice(0, maxLen - 1) + "…";
+  return stem.slice(0, keep) + "…" + ext;
+}
+
 function formatBytes(bytes: number) {
   if (bytes === 0) return "0 B";
   const k = 1024,
@@ -143,12 +152,13 @@ export default function IndexCommand() {
     if (ok) runIndex(true);
   }
 
-  // Progress bar
+  // Progress bar — compact, right-aligned style
   const progressPct = progress
     ? Math.round((progress.current / Math.max(progress.total, 1)) * 100)
     : 0;
-  const barFilled = Math.round(progressPct / 5);
-  const bar = "█".repeat(barFilled) + "░".repeat(20 - barFilled);
+  const barLen = 15;
+  const barFilled = Math.round((progressPct / 100) * barLen);
+  const bar = "█".repeat(barFilled) + "░".repeat(barLen - barFilled);
 
   return (
     <List
@@ -252,9 +262,13 @@ export default function IndexCommand() {
         <List.Section title="Progress">
           <List.Item
             icon={Icon.CircleProgress}
-            title={`${progressPct}%`}
-            subtitle={`${progress.currentFile}  ${bar}`}
-            accessories={[{ text: `${progress.current}/${progress.total}` }]}
+            title={truncateFileName(progress.currentFile, 35)}
+            subtitle={progress.currentFile.length > 35 ? progress.currentFile : undefined}
+            accessories={[
+              { tag: { value: `${progressPct}%`, color: progressPct >= 100 ? Color.Green : Color.Blue }, tooltip: "Progress" },
+              { text: bar, tooltip: `${progressPct}% complete` },
+              { text: `${progress.current}/${progress.total}`, tooltip: "Files processed" },
+            ]}
           />
           <List.Item
             icon={Icon.Plus}
