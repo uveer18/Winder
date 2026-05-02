@@ -1,8 +1,13 @@
 # Winder (Raycast Extension)
 
+![Winder Search UI](assets/images/hero.png)
+
+*Hero: The main 'Search' command interface showing diverse results (PDFs, Images, Code) for a query like 'meeting notes' or 'project schema'.*
+
 Semantic desktop search powered by Gemini embeddings + ChromaDB.
 
 It supports text and image query modes across:
+
 - Images
 - Audio
 - PDF
@@ -22,7 +27,12 @@ npm install
 - Preference key: `geminiApiKey`
 - You can create one at <https://aistudio.google.com>
 
+![Raycast Preferences Setup](assets/images/preferences.png)
+
+*Setup: The Raycast Extension Preferences pane showing the 'Gemini API Key' field (use a dummy key for the screenshot).*
+
 3. Start development mode:
+
 
 ```bash
 npm run dev
@@ -32,14 +42,28 @@ Then run the Raycast commands:
 - `Index`
 - `Search`
 
+### Command Overview
+
+| Indexing Process | Search Results |
+| :--- | :--- |
+| ![Index Command in Action](assets/images/indexing.png) | ![Search UI with Results](assets/images/search.png) |
+
+| *Index: The 'Index' command running, showing the progress bar and file count (e.g., 'Indexing 42/131 files').* | *Search UI: Results list highlighting the **Green (≥85%)** and **Yellow (60-84%)** confidence indicators.* |
+
 ## How It Works
+
 
 - `Index` scans the configured folder (default: Desktop), computes embeddings, and stores vectors in ChromaDB.
 - Incremental indexing skips unchanged files.
 - `Search` runs semantic retrieval and returns ranked matches.
 - Image search is available from the Search command (`Cmd+I` action).
 
+![Multimodal Search](assets/images/multimodal.png)
+
+*Multimodal: The 'Search' command after pressing `Cmd+I` to toggle image query mode, showing an image search result.*
+
 ## Data Storage
+
 
 - Chroma DB: `~/.desktop_search_db/`
 - Index state: `~/.desktop_search_db/index_state.json`

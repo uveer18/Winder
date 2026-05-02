@@ -475,8 +475,21 @@ def recreate_collection(chroma_client):
     return chroma_client.create_collection(COLLECTION_NAME, metadata={"hnsw:space": "cosine"})
 
 
-def remove_stale_docs(collection, index_state: dict[str, Any], current_paths: set[str]) -> int:
-    stale_paths = [path for path in index_state.keys() if path not in current_paths]
+def remove_stale_docs(collection, index_state: dict[str, Any], current_paths: set[str], target_path: Path) -> int:
+    target_path_abs = target_path.resolve()
+    stale_paths = []
+    for path_str in list(index_state.keys()):
+        try:
+            path_obj = Path(path_str).resolve()
+            resolved_path_str = str(path_obj)
+            # Only consider it stale if it's within the current scan directory
+            # but wasn't found in the current file list.
+            if path_obj.is_relative_to(target_path_abs) and resolved_path_str not in current_paths:
+                stale_paths.append(path_str)
+        except Exception:
+            # If path is invalid or can't be resolved, we skip it to be safe
+            continue
+
     if not stale_paths:
         return 0
 
@@ -615,8 +628,8 @@ def index_desktop(target_path: str, force_reindex: bool = False):
         index_state = load_index_state()
 
     all_files = [p for p in scan_path.rglob("*") if p.is_file() and p.suffix.lower() in ALL_EXTENSIONS and not _is_ignored(p)]
-    current_paths = {str(p) for p in all_files}
-    stale_removed = remove_stale_docs(collection, index_state, current_paths)
+    current_paths = {str(p.resolve()) for p in all_files}
+    stale_removed = remove_stale_docs(collection, index_state, current_paths, scan_path)
 
     print(f"Found {len(all_files)} supported files")
     if stale_removed:
