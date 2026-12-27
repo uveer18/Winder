@@ -1,0 +1,441 @@
+[
+  {
+    "id": 1,
+    "query": "merge the halves gently — arrays split and join",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\mergeSort.c",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt"
+    ],
+    "category": "algorithm_concept"
+  },
+  {
+    "id": 2,
+    "query": "quick pivot dance — partition left and right",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\quickSort.cpp"
+    ],
+    "category": "algorithm_concept"
+  },
+  {
+    "id": 3,
+    "query": "smallest rises first — heap of ordered stones",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\minHeap.cpp"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 4,
+    "query": "tallest element crowns — the root of the heap",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\maxHeap.cpp"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 5,
+    "query": "red and black leaves — balanced tree of colors",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\rbTree.cpp"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 6,
+    "query": "digits sort by place — ones then tens then more",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\radixSort.cpp"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 7,
+    "query": "insert one by one — shifting cards in a hand",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\insertionSort.c"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 8,
+    "query": "greedy thief packing — fractional knapsack weight",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\fracknapsack.cpp"
+    ],
+    "category": "algorithm_concept"
+  },
+  {
+    "id": 9,
+    "query": "longest common thread — two strings intertwined",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\lcs.cpp"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 10,
+    "query": "matrix chains multiply — optimal parentheses",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\matChainMul.cpp"
+    ],
+    "category": "algorithm_concept"
+  },
+  {
+    "id": 11,
+    "query": "process waits in line — first come first served queue",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 12,
+    "query": "shortest job wins — burst time decides fate",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 13,
+    "query": "round robin carousel — time slices spinning fair",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 14,
+    "query": "priority rules all — highest rank goes next",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_priority.c"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 15,
+    "query": "fork a child process — system calls in the shell",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 16,
+    "query": "producer fills buffer — consumer eats from queue",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 17,
+    "query": "mutex locks the gate — semaphore counts the threads",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 18,
+    "query": "bash script echoes — arithmetic in the shell",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\task.sh"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 19,
+    "query": "bitrate calculation — signal bits per symbol",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\bitrate.cpp"
+    ],
+    "category": "algorithm_concept"
+  },
+  {
+    "id": 20,
+    "query": "use case diagram — actors and system flows",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\CEMS_UseCase_Diagram.png",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\cems_usecase.pdf"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 21,
+    "query": "CSS stylesheet beauty — XML transforms to web",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 22,
+    "query": "mergeSort.c",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\mergeSort.c"
+    ],
+    "category": "exact_filename"
+  },
+  {
+    "id": 23,
+    "query": "rbTree",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\rbTree.cpp"
+    ],
+    "category": "exact_filename"
+  },
+  {
+    "id": 24,
+    "query": "lab5_FCFS",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c"
+    ],
+    "category": "exact_filename"
+  },
+  {
+    "id": 25,
+    "query": "fracknapsack",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\fracknapsack.cpp"
+    ],
+    "category": "exact_filename"
+  },
+  {
+    "id": 26,
+    "query": "task.sh",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\task.sh"
+    ],
+    "category": "exact_filename"
+  },
+  {
+    "id": 27,
+    "query": "CEMS_UseCase_Diagram",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\CEMS_UseCase_Diagram.png"
+    ],
+    "category": "exact_filename"
+  },
+  {
+    "id": 28,
+    "query": "WTL.pdf",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf"
+    ],
+    "category": "exact_filename"
+  },
+  {
+    "id": 29,
+    "query": "operating system labs — semester four assignments",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab1.docx",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab2.docx",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab3.docx",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5.docx",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6.docx",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.docx"
+    ],
+    "category": "broad_topic"
+  },
+  {
+    "id": 30,
+    "query": "all the sorting code — algorithms in C and C++",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\mergeSort.c",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\quickSort.cpp",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\radixSort.cpp",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\insertionSort.c"
+    ],
+    "category": "broad_topic"
+  },
+  {
+    "id": 31,
+    "query": "data structures tree — heap and balanced nodes",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\maxHeap.cpp",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\minHeap.cpp",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\rbTree.cpp"
+    ],
+    "category": "broad_topic"
+  },
+  {
+    "id": 32,
+    "query": "CPU scheduling code — processes waiting turns",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_priority.c",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\Untitled-1.c"
+    ],
+    "category": "broad_topic"
+  },
+  {
+    "id": 33,
+    "query": "software engineering — practical lab reports",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE practical1-6.docx",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE INDEX PAGE.docx",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE LAB COVER PAGE.docx"
+    ],
+    "category": "broad_topic"
+  },
+  {
+    "id": 34,
+    "query": "computer network labs — CN assignments fourth sem",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab1-3.docx",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab4.docx",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab7.docx",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\bitrate.cpp"
+    ],
+    "category": "broad_topic"
+  },
+  {
+    "id": 35,
+    "query": "dynamic programming — optimal substructure solved",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\lcs.cpp",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\matChainMul.cpp",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\fracknapsack.cpp"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 36,
+    "query": "cover page template — lab front page header",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\OS Lab front page.docx",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE LAB COVER PAGE.docx"
+    ],
+    "category": "hybrid"
+  },
+  {
+    "id": 37,
+    "query": "index page listing — table of contents doc",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE INDEX PAGE.docx"
+    ],
+    "category": "hybrid"
+  },
+  {
+    "id": 38,
+    "query": "waiting time turnaround — process scheduling metrics",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_priority.c",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\Untitled-1.c"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 39,
+    "query": "divide and conquer — recursive split strategy",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\mergeSort.c",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\quickSort.cpp",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 40,
+    "query": "Udayveer Singh — student assignment files",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\~$ Lab front page.docx",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\24124118_os_assignment2.docx"
+    ],
+    "category": "hybrid"
+  },
+  {
+    "id": 41,
+    "query": "24124118 assignment — student roll number file",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\24124118_os_assignment2.docx"
+    ],
+    "category": "exact_filename"
+  },
+  {
+    "id": 42,
+    "query": "DASL document — semester three work",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\DASL.docx"
+    ],
+    "category": "hybrid"
+  },
+  {
+    "id": 43,
+    "query": "pdf documents only — portable format files",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\cems_usecase.pdf",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf"
+    ],
+    "category": "hybrid"
+  },
+  {
+    "id": 44,
+    "query": "image file png — visual diagram picture",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\CEMS_UseCase_Diagram.png"
+    ],
+    "category": "hybrid"
+  },
+  {
+    "id": 45,
+    "query": "pivot element chosen — array partitioned now",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\quickSort.cpp"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 46,
+    "query": "buffer bounded tight — producer waits for space",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 47,
+    "query": "web technology lab — HTML CSS XML work",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf"
+    ],
+    "category": "hybrid"
+  },
+  {
+    "id": 48,
+    "query": "lcs.cpp",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\lcs.cpp"
+    ],
+    "category": "exact_filename"
+  },
+  {
+    "id": 49,
+    "query": "comparison of sorting — which algorithm is fastest",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\mergeSort.c",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\quickSort.cpp",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\radixSort.cpp",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\insertionSort.c"
+    ],
+    "category": "semantic_only"
+  },
+  {
+    "id": 50,
+    "query": "CEMS software project — college event management",
+    "expected_files": [
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\CEMS_UseCase_Diagram.png",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\cems_usecase.pdf",
+      "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE practical1-6.docx"
+    ],
+    "category": "hybrid"
+  }
+]

@@ -1,0 +1,1863 @@
+{
+  "summary": {
+    "doc_count": 39,
+    "query_count": 50,
+    "top_k": 10,
+    "bm25": {
+      "avg_recall_at_10": 0.8362,
+      "avg_mrr": 0.789,
+      "api_calls": 0
+    },
+    "api_calls_avoided_pct": 80.0,
+    "bm25_sufficient_queries": 40,
+    "hybrid_rrf": {
+      "avg_recall_at_10": 0.9631,
+      "avg_mrr": 0.8867,
+      "api_calls": 50
+    },
+    "semantic_approx": {
+      "avg_recall_at_10": 0.9631,
+      "avg_mrr": 0.8867,
+      "api_calls": 50
+    }
+  },
+  "per_query": [
+    {
+      "id": 1,
+      "query": "merge the halves gently — arrays split and join",
+      "category": "algorithm_concept",
+      "expected_count": 2,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 5.58,
+        "result_count": 4,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\mergeSort.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 1,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 3619.95,
+        "result_count": 5,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\mergeSort.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\quickSort.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 2,
+      "query": "quick pivot dance — partition left and right",
+      "category": "algorithm_concept",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 6.62,
+        "result_count": 8,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\quickSort.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\rbTree.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\mergeSort.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\maxHeap.cpp"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1609.09,
+        "result_count": 8,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\quickSort.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\mergeSort.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\rbTree.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\maxHeap.cpp"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 3,
+      "query": "smallest rises first — heap of ordered stones",
+      "category": "semantic_only",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 9.36,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\minHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\maxHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\task.sh",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 2,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1609.26,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\minHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\maxHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\radixSort.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\quickSort.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\insertionSort.c"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 4,
+      "query": "tallest element crowns — the root of the heap",
+      "category": "semantic_only",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 0.25,
+        "latency_ms": 9.22,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\rbTree.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\maxHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\minHeap.cpp"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 3,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1929.97,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\maxHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\minHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\rbTree.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\radixSort.cpp"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 5,
+      "query": "red and black leaves — balanced tree of colors",
+      "category": "semantic_only",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 9.29,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\rbTree.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\matChainMul.cpp"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 2022.12,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\rbTree.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\matChainMul.cpp"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 6,
+      "query": "digits sort by place — ones then tens then more",
+      "category": "semantic_only",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 0.2,
+        "latency_ms": 12.93,
+        "result_count": 8,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\24124118_os_assignment2.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\OS Lab front page.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\radixSort.cpp"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "latency_ms": 2176.16,
+        "result_count": 8,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\radixSort.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\insertionSort.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\mergeSort.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\quickSort.cpp"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 7,
+      "query": "insert one by one — shifting cards in a hand",
+      "category": "semantic_only",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "latency_ms": 19.7,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\rbTree.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\OS Lab front page.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\24124118_os_assignment2.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 5,
+        "recall_at_10": 1.0,
+        "mrr": 0.25
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 0.25,
+        "latency_ms": 2220.71,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\rbTree.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\insertionSort.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\minHeap.cpp"
+        ]
+      },
+      "bm25_sufficient": false
+    },
+    {
+      "id": 8,
+      "query": "greedy thief packing — fractional knapsack weight",
+      "category": "algorithm_concept",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 8.64,
+        "result_count": 2,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\fracknapsack.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 4,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 2246.77,
+        "result_count": 6,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\fracknapsack.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\matChainMul.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\quickSort.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\maxHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\lcs.cpp"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 9,
+      "query": "longest common thread — two strings intertwined",
+      "category": "semantic_only",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "latency_ms": 8.68,
+        "result_count": 1,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 1,
+        "recall_at_10": 1.0,
+        "mrr": 0.5
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "latency_ms": 2270.91,
+        "result_count": 2,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\lcs.cpp"
+        ]
+      },
+      "bm25_sufficient": false
+    },
+    {
+      "id": 10,
+      "query": "matrix chains multiply — optimal parentheses",
+      "category": "algorithm_concept",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "latency_ms": 8.56,
+        "result_count": 0,
+        "top_files": []
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 10,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 2270.95,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\matChainMul.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\lcs.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\mergeSort.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\fracknapsack.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\rbTree.cpp"
+        ]
+      },
+      "bm25_sufficient": false
+    },
+    {
+      "id": 11,
+      "query": "process waits in line — first come first served queue",
+      "category": "semantic_only",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 18.41,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\task.sh",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 3,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1320.76,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_priority.c"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 12,
+      "query": "shortest job wins — burst time decides fate",
+      "category": "semantic_only",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 8.86,
+        "result_count": 5,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_priority.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\Untitled-1.c"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 5,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 2315.83,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_priority.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\Untitled-1.c"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 13,
+      "query": "round robin carousel — time slices spinning fair",
+      "category": "semantic_only",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 9.36,
+        "result_count": 5,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_priority.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\Untitled-1.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 1,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1286.18,
+        "result_count": 6,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\rbTree.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_priority.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\Untitled-1.c"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 14,
+      "query": "priority rules all — highest rank goes next",
+      "category": "semantic_only",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "latency_ms": 9.41,
+        "result_count": 2,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\Untitled-1.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_priority.c"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 6,
+        "recall_at_10": 1.0,
+        "mrr": 0.5
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "latency_ms": 1777.76,
+        "result_count": 8,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\Untitled-1.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_priority.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 15,
+      "query": "fork a child process — system calls in the shell",
+      "category": "semantic_only",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 18.25,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_priority.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 3,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 2714.98,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\task.sh",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_priority.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 16,
+      "query": "producer fills buffer — consumer eats from queue",
+      "category": "semantic_only",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 9.18,
+        "result_count": 3,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 3,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1331.06,
+        "result_count": 6,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\minHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\maxHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 17,
+      "query": "mutex locks the gate — semaphore counts the threads",
+      "category": "semantic_only",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 8.98,
+        "result_count": 4,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 7,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1638.99,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab2.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\24124118_os_assignment2.docx"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 18,
+      "query": "bash script echoes — arithmetic in the shell",
+      "category": "semantic_only",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 16.65,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\task.sh",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1632.92,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\task.sh",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 19,
+      "query": "bitrate calculation — signal bits per symbol",
+      "category": "algorithm_concept",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 9.11,
+        "result_count": 2,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\bitrate.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 3,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1776.41,
+        "result_count": 5,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\bitrate.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\fracknapsack.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\task.sh",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\24124118_os_assignment2.docx"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 20,
+      "query": "use case diagram — actors and system flows",
+      "category": "semantic_only",
+      "expected_count": 2,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 9.34,
+        "result_count": 6,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\cems_usecase.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\CEMS_UseCase_Diagram.png",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\task.sh"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1266.19,
+        "result_count": 6,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\cems_usecase.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\CEMS_UseCase_Diagram.png",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\task.sh"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 21,
+      "query": "CSS stylesheet beauty — XML transforms to web",
+      "category": "semantic_only",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 25.61,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab1-3.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab2.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.docx"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1835.2,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab1-3.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab2.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.docx"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 22,
+      "query": "mergeSort.c",
+      "category": "exact_filename",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 26.74,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\mergeSort.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE LAB COVER PAGE.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE practical1-6.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 7,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1876.11,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\mergeSort.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\insertionSort.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\quickSort.cpp"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 23,
+      "query": "rbTree",
+      "category": "exact_filename",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 7.88,
+        "result_count": 1,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\rbTree.cpp"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 3,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 2229.98,
+        "result_count": 4,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\rbTree.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\maxHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\minHeap.cpp"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 24,
+      "query": "lab5_FCFS",
+      "category": "exact_filename",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 9.82,
+        "result_count": 3,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5.docx"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 7,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1786.48,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_priority.c"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 25,
+      "query": "fracknapsack",
+      "category": "exact_filename",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 8.29,
+        "result_count": 1,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\fracknapsack.cpp"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1874.71,
+        "result_count": 1,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\fracknapsack.cpp"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 26,
+      "query": "task.sh",
+      "category": "exact_filename",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 12.64,
+        "result_count": 3,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\task.sh",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab4.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6.docx"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 4,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1609.44,
+        "result_count": 7,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\task.sh",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_priority.c"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 27,
+      "query": "CEMS_UseCase_Diagram",
+      "category": "exact_filename",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 8.27,
+        "result_count": 2,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\CEMS_UseCase_Diagram.png",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\cems_usecase.pdf"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 6,
+        "recall_at_10": 1.0,
+        "mrr": 0.5
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "latency_ms": 2187.25,
+        "result_count": 8,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\cems_usecase.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\CEMS_UseCase_Diagram.png",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\task.sh"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 28,
+      "query": "WTL.pdf",
+      "category": "exact_filename",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 8.82,
+        "result_count": 3,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\cems_usecase.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 4,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1614.54,
+        "result_count": 7,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\DASL.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab2.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 29,
+      "query": "operating system labs — semester four assignments",
+      "category": "broad_topic",
+      "expected_count": 7,
+      "bm25": {
+        "recall_at_10": 0.1429,
+        "mrr": 1.0,
+        "latency_ms": 19.1,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\cems_usecase.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\CEMS_UseCase_Diagram.png",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\bitrate.cpp"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 6,
+        "recall_at_10": 0.5714,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 0.5714,
+        "mrr": 1.0,
+        "latency_ms": 1274.02,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab2.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab1.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf"
+        ]
+      },
+      "bm25_sufficient": false
+    },
+    {
+      "id": 30,
+      "query": "all the sorting code — algorithms in C and C++",
+      "category": "broad_topic",
+      "expected_count": 4,
+      "bm25": {
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "latency_ms": 23.14,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE practical1-6.docx"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 7,
+        "recall_at_10": 0.75,
+        "mrr": 0.3333
+      },
+      "hybrid": {
+        "recall_at_10": 0.75,
+        "mrr": 0.3333,
+        "latency_ms": 2236.3,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\insertionSort.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\mergeSort.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf"
+        ]
+      },
+      "bm25_sufficient": false
+    },
+    {
+      "id": 31,
+      "query": "data structures tree — heap and balanced nodes",
+      "category": "broad_topic",
+      "expected_count": 3,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "latency_ms": 9.43,
+        "result_count": 6,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\maxHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\minHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 2,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1599.63,
+        "result_count": 8,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\maxHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\minHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\rbTree.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\fracknapsack.cpp"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 32,
+      "query": "CPU scheduling code — processes waiting turns",
+      "category": "broad_topic",
+      "expected_count": 5,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "latency_ms": 10.07,
+        "result_count": 7,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_priority.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\Untitled-1.c"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 4,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1854.16,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_priority.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\Untitled-1.c"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 33,
+      "query": "software engineering — practical lab reports",
+      "category": "broad_topic",
+      "expected_count": 3,
+      "bm25": {
+        "recall_at_10": 0.6667,
+        "mrr": 0.5,
+        "latency_ms": 17.0,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\~$ Lab front page.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE LAB COVER PAGE.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\OS Lab front page.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab7.docx"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 3,
+        "recall_at_10": 0.6667,
+        "mrr": 0.5
+      },
+      "hybrid": {
+        "recall_at_10": 0.6667,
+        "mrr": 0.5,
+        "latency_ms": 1432.56,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\~$ Lab front page.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE LAB COVER PAGE.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\OS Lab front page.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE practical1-6.docx"
+        ]
+      },
+      "bm25_sufficient": false
+    },
+    {
+      "id": 34,
+      "query": "computer network labs — CN assignments fourth sem",
+      "category": "broad_topic",
+      "expected_count": 4,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 20.36,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\bitrate.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab7.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab4.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab1-3.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab3.docx"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 5,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 2300.17,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\bitrate.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab7.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab4.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab1-3.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 35,
+      "query": "dynamic programming — optimal substructure solved",
+      "category": "semantic_only",
+      "expected_count": 3,
+      "bm25": {
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "latency_ms": 9.58,
+        "result_count": 0,
+        "top_files": []
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 9,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1699.25,
+        "result_count": 9,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\matChainMul.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\lcs.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\fracknapsack.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\minHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\mergeSort.c"
+        ]
+      },
+      "bm25_sufficient": false
+    },
+    {
+      "id": 36,
+      "query": "cover page template — lab front page header",
+      "category": "hybrid",
+      "expected_count": 2,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "latency_ms": 15.36,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\~$ Lab front page.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE LAB COVER PAGE.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\OS Lab front page.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE INDEX PAGE.docx"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 4,
+        "recall_at_10": 1.0,
+        "mrr": 0.5
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "latency_ms": 1592.44,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\~$ Lab front page.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE LAB COVER PAGE.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\OS Lab front page.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE INDEX PAGE.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab1.docx"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 37,
+      "query": "index page listing — table of contents doc",
+      "category": "hybrid",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 21.21,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE INDEX PAGE.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\~$ Lab front page.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\OS Lab front page.docx"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 2450.3,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE INDEX PAGE.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\~$ Lab front page.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\OS Lab front page.docx"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 38,
+      "query": "waiting time turnaround — process scheduling metrics",
+      "category": "semantic_only",
+      "expected_count": 5,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 10.27,
+        "result_count": 6,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_priority.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\Untitled-1.c"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 4,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1271.75,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_priority.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\Untitled-1.c"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 39,
+      "query": "divide and conquer — recursive split strategy",
+      "category": "semantic_only",
+      "expected_count": 3,
+      "bm25": {
+        "recall_at_10": 0.3333,
+        "mrr": 1.0,
+        "latency_ms": 10.03,
+        "result_count": 3,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 2,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1602.34,
+        "result_count": 5,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\mergeSort.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\quickSort.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf"
+        ]
+      },
+      "bm25_sufficient": false
+    },
+    {
+      "id": 40,
+      "query": "Udayveer Singh — student assignment files",
+      "category": "hybrid",
+      "expected_count": 2,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 18.55,
+        "result_count": 3,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\~$ Lab front page.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\24124118_os_assignment2.docx"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 8,
+        "recall_at_10": 0.5,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 0.5,
+        "mrr": 1.0,
+        "latency_ms": 1585.83,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\~$ Lab front page.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\cems_usecase.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\quickSort.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\DASL.docx"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 41,
+      "query": "24124118 assignment — student roll number file",
+      "category": "exact_filename",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "latency_ms": 24.0,
+        "result_count": 8,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\24124118_os_assignment2.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\task.sh",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 5,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1293.93,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\24124118_os_assignment2.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\task.sh",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\Untitled-1.c"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 42,
+      "query": "DASL document — semester three work",
+      "category": "hybrid",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 17.36,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\DASL.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab7.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab4.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab1-3.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.docx"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 7,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1300.24,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\DASL.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE INDEX PAGE.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\24124118_os_assignment2.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\rbTree.cpp"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 43,
+      "query": "pdf documents only — portable format files",
+      "category": "hybrid",
+      "expected_count": 3,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 9.25,
+        "result_count": 3,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\cems_usecase.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 3,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1264.31,
+        "result_count": 6,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\cems_usecase.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\~$ Lab front page.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\DASL.docx"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 44,
+      "query": "image file png — visual diagram picture",
+      "category": "hybrid",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 12.75,
+        "result_count": 6,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\CEMS_UseCase_Diagram.png",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\cems_usecase.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab7.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab4.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab1-3.docx"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "latency_ms": 1656.22,
+        "result_count": 6,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\cems_usecase.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\CEMS_UseCase_Diagram.png",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab7.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab4.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\lab1-3.docx"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 45,
+      "query": "pivot element chosen — array partitioned now",
+      "category": "semantic_only",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 9.16,
+        "result_count": 5,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\quickSort.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\insertionSort.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\radixSort.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\mergeSort.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 5,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1906.13,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\quickSort.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\radixSort.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\insertionSort.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\mergeSort.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 46,
+      "query": "buffer bounded tight — producer waits for space",
+      "category": "semantic_only",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 11.34,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\radixSort.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\fracknapsack.cpp"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 5,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 2245.04,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab6_rr.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\fracknapsack.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\matChainMul.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 47,
+      "query": "web technology lab — HTML CSS XML work",
+      "category": "hybrid",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 19.14,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\~$ Lab front page.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE LAB COVER PAGE.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\OS Lab front page.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 4,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 2249.2,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\~$ Lab front page.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\DASL.docx",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab7.c"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 48,
+      "query": "lcs.cpp",
+      "category": "exact_filename",
+      "expected_count": 1,
+      "bm25": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 9.38,
+        "result_count": 9,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\lcs.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\bitrate.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\matChainMul.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\quickSort.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\radixSort.cpp"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 1,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "latency_ms": 1222.55,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\lcs.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\matChainMul.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\quickSort.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\CN\\bitrate.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\fracknapsack.cpp"
+        ]
+      },
+      "bm25_sufficient": true
+    },
+    {
+      "id": 49,
+      "query": "comparison of sorting — which algorithm is fastest",
+      "category": "semantic_only",
+      "expected_count": 4,
+      "bm25": {
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "latency_ms": 16.64,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab4.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\maxHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\minHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\SE INDEX PAGE.docx"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 6,
+        "recall_at_10": 1.0,
+        "mrr": 0.25
+      },
+      "hybrid": {
+        "recall_at_10": 1.0,
+        "mrr": 0.25,
+        "latency_ms": 1438.58,
+        "result_count": 10,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\merge_algorithm.txt",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\minHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\maxHeap.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\quickSort.cpp",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\DAA\\mergeSort.c"
+        ]
+      },
+      "bm25_sufficient": false
+    },
+    {
+      "id": 50,
+      "query": "CEMS software project — college event management",
+      "category": "hybrid",
+      "expected_count": 3,
+      "bm25": {
+        "recall_at_10": 0.6667,
+        "mrr": 1.0,
+        "latency_ms": 8.83,
+        "result_count": 2,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\cems_usecase.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\CEMS_UseCase_Diagram.png"
+        ]
+      },
+      "semantic": {
+        "unique_hits_over_bm25": 6,
+        "recall_at_10": 0.6667,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "recall_at_10": 0.6667,
+        "mrr": 1.0,
+        "latency_ms": 1270.36,
+        "result_count": 8,
+        "top_files": [
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\cems_usecase.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\SE\\CEMS_UseCase_Diagram.png",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 3\\WTL.pdf",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_FCFS.c",
+          "C:\\Users\\udayv\\OneDrive\\Desktop\\assignments\\Sem 4\\OS\\lab5_SJF.c"
+        ]
+      },
+      "bm25_sufficient": false
+    }
+  ]
+}
